@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сантон — ветеринар на дом для собак и кошек</title>
+<meta name="description" content="Сантон — выездная ветеринарная клиника. Врач приезжает к вам домой: осмотр, прививки, процедуры для собак и кошек любых пород.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F0FDFA;--fg:#134E4A;--card:#fff;--muted:#475569;--primary:#0F766E;--on-primary:#fff;--soft:#CCFBF1;--border:#99F6E4;--accent:#EA580C;--on-accent:#2B1204;--shadow:0 14px 28px -12px rgba(13,148,136,.35),inset 0 -4px 0 rgba(13,148,136,.08);color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1B1A;--fg:#E6FFFA;--card:#12302D;--muted:#A7C4C0;--primary:#2DD4BF;--on-primary:#04201D;--soft:#164440;--border:#1F5A54;--shadow:0 14px 28px -12px rgba(0,0,0,.6),inset 0 -4px 0 rgba(0,0,0,.2);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1B1A;--fg:#E6FFFA;--card:#12302D;--muted:#A7C4C0;--primary:#2DD4BF;--on-primary:#04201D;--soft:#164440;--border:#1F5A54;--shadow:0 14px 28px -12px rgba(0,0,0,.6),inset 0 -4px 0 rgba(0,0,0,.2);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.6 "Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:Nunito,"Nunito Sans",system-ui,sans-serif;font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.5vw,3.6rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+h3{font-size:1.2rem}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.lead{color:var(--muted);font-size:1.15rem;max-width:56ch}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;color:var(--primary);background:var(--soft);padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:12px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg);border-bottom:2px solid var(--border)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:800 1.4rem Nunito,sans-serif;text-decoration:none}
+.logo span{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:var(--primary);color:var(--on-primary);box-shadow:0 4px 0 rgba(0,0,0,.15)}
+nav{display:none;gap:26px}
+nav a{text-decoration:none;font-weight:600;padding:10px 4px}
+nav a:hover{color:var(--primary)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:999px;font:700 1.05rem "Nunito Sans",sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s ease-out,box-shadow .2s ease-out}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(2px)}
+.btn-main{background:var(--accent);color:var(--on-accent);box-shadow:0 5px 0 rgba(0,0,0,.2),0 14px 22px -10px rgba(234,88,12,.6)}
+.btn-ghost{background:var(--card);color:var(--fg);border:2px solid var(--border);box-shadow:0 4px 0 var(--border)}
+.btn-sm{min-height:46px;padding:0 20px;font-size:.95rem}
+.hero{padding:48px 0 64px}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--border);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.95rem}
+.chips .i{width:18px;height:18px;color:var(--primary)}
+.hero svg.art{width:100%;max-width:440px;height:auto;margin:0 auto;display:block}
+.s-soft{fill:var(--soft)}.s-card{fill:var(--card);stroke:var(--border);stroke-width:4}.s-pri{fill:var(--primary)}.s-acc{fill:var(--accent)}
+.roof{fill:none;stroke:var(--primary);stroke-width:22;stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;gap:20px;margin-top:40px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:2px solid var(--border);border-radius:24px;padding:26px;box-shadow:var(--shadow);transition:transform .25s ease-out}
+.card:hover{transform:translateY(-4px)}
+.card h3{margin:16px 0 8px}
+.card p{color:var(--muted);font-size:1rem}
+.ico{display:grid;place-items:center;width:54px;height:54px;border-radius:18px;background:var(--soft);color:var(--primary)}
+.alt{background:var(--soft);border-radius:40px 40px 0 0}
+.alt .card{border-color:transparent}
+.steps{counter-reset:s;display:grid;gap:20px;margin:40px 0 0;padding:0;list-style:none;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps li{counter-increment:s;background:var(--card);border-radius:24px;padding:26px;box-shadow:var(--shadow)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:800 1.2rem Nunito,sans-serif;margin-bottom:14px}
+.steps p{color:var(--muted);font-size:1rem;margin-top:6px}
+.note{margin-top:28px;color:var(--muted)}
+.faq{max-width:760px;margin-top:36px;display:grid;gap:14px}
+details{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:0 22px}
+summary{list-style:none;cursor:pointer;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:14px;font:800 1.1rem Nunito,sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;color:var(--primary);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 0 20px}
+.book{background:var(--primary);color:var(--on-primary);border-radius:40px;padding:48px 24px;display:grid;gap:36px}
+.book h2{color:inherit}
+.book .lead{color:inherit;opacity:.92}
+.phone{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font:800 1.5rem Nunito,sans-serif;text-decoration:none}
+form{background:var(--card);color:var(--fg);border-radius:28px;padding:26px;display:grid;gap:16px;box-shadow:0 18px 30px -14px rgba(0,0,0,.35)}
+label{display:grid;gap:6px;font-weight:700;font-size:.95rem}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--border);border-radius:16px;min-height:50px;padding:10px 14px;width:100%}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--primary);outline-offset:1px}
+[aria-invalid="true"]{border-color:#DC2626}
+.err{color:#DC2626;font-weight:600;font-size:.88rem;min-height:1em}
+#ok{display:none;background:var(--soft);color:var(--fg);border-radius:16px;padding:14px 16px;font-weight:700}
+footer{padding:36px 0 44px;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (min-width:820px){
+nav{display:flex}
+.hero .wrap{grid-template-columns:1.1fr .9fr}
+.book{grid-template-columns:1fr 1fr;padding:60px 52px;align-items:center}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+<symbol id="syringe" viewBox="0 0 24 24"><path d="m18 2 4 4M17 7l3-3M19 9 8.7 19.3a2.1 2.1 0 0 1-3 0l-1-1a2.1 2.1 0 0 1 0-3L15 5M9 11l4 4M5 19l-3 3M14 4l6 6"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+<symbol id="steth" viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3M4 3h4M12 3h4M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="paw" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="6.5" cy="10" r="2"/><circle cx="10.5" cy="5.8" r="2"/><circle cx="15.5" cy="5.8" r="2"/><circle cx="19" cy="10" r="2"/><path d="M12.8 11c-3 0-5.6 3.2-5.6 5.6 0 1.8 1.5 2.6 3.2 2.1 1.4-.4 3.2-.4 4.6 0 1.7.5 3.2-.3 3.2-2.1 0-2.4-2.6-5.6-5.4-5.6z"/></g></symbol>
+</defs></svg>
+
+<header>
+<div class="wrap bar">
+<a class="logo" href="#top" aria-label="Сантон — на главную"><span><svg class="i"><use href="#paw"/></svg></span>Сантон</a>
+<nav aria-label="Основная навигация"><a href="#why">Почему на дому</a><a href="#services">Услуги</a><a href="#how">Как это работает</a><a href="#faq">Вопросы</a></nav>
+<a class="btn btn-main btn-sm" href="#book"><svg class="i"><use href="#phone"/></svg>Вызвать врача</a>
+</div>
+</header>
+
+<main id="top">
+<section class="hero">
+<div class="wrap">
+<div>
+<span class="eyebrow"><svg class="i" style="width:18px;height:18px"><use href="#heart"/></svg>Новая выездная ветклиника</span>
+<h1>Ветеринар, который приезжает к вам домой</h1>
+<p class="lead">«Сантон» лечит и наблюдает собак и кошек любых пород там, где им спокойнее всего — на их любимом диване. Без переноски, дороги и очередей.</p>
+<div class="cta-row">
+<a class="btn btn-main" href="#book"><svg class="i"><use href="#home"/></svg>Вызвать врача на дом</a>
+<a class="btn btn-ghost" href="#services">Посмотреть услуги</a>
+</div>
+<ul class="chips">
+<li><svg class="i"><use href="#paw"/></svg>Собаки и кошки любых пород</li>
+<li><svg class="i"><use href="#check"/></svg>Только выезд — без клиники и очередей</li>
+</ul>
+</div>
+<svg class="art" viewBox="0 0 420 380" role="img" aria-label="Дом с медицинским крестом, рядом лапа и сердце">
+<circle class="s-soft" cx="210" cy="195" r="170"/>
+<rect class="s-card" x="100" y="170" width="220" height="160" rx="30"/>
+<path class="roof" d="M80 185 210 78l130 107"/>
+<circle class="s-acc" cx="210" cy="150" r="27"/>
+<path d="M210 137v26M197 150h26" stroke="var(--on-accent)" stroke-width="7" stroke-linecap="round"/>
+<rect class="s-pri" x="182" y="248" width="56" height="82" rx="28"/>
+<rect class="s-soft" x="120" y="205" width="42" height="42" rx="12"/>
+<rect class="s-soft" x="258" y="205" width="42" height="42" rx="12"/>
+<g transform="translate(318 44) scale(2.6)" class="s-acc" style="color:var(--accent)"><use href="#paw" width="24" height="24"/></g>
+<g transform="translate(44 120) scale(2.2)" style="color:var(--primary)"><use href="#heart" width="24" height="24" style="fill:currentColor;stroke:none"/></g>
+</svg>
+</div>
+</section>
+
+<section id="why">
+<div class="wrap">
+<h2>Почему питомцу лучше дома</h2>
+<p class="lead" style="margin-top:14px">Для многих животных поездка в клинику — самый тяжёлый момент лечения. Мы его убрали.</p>
+<div class="grid">
+<div class="card"><div class="ico"><svg class="i"><use href="#heart"/></svg></div><h3>Меньше стресса</h3><p>Питомец остаётся в привычной обстановке: не нужно ловить, перевозить и ждать в шумной приёмной.</p></div>
+<div class="card"><div class="ico"><svg class="i"><use href="#shield"/></svg></div><h3>Без контакта с чужими животными</h3><p>В приёмной клиники много пациентов. Дома — только ваш питомец и врач, поэтому меньше риск что-то подхватить.</p></div>
+<div class="card"><div class="ico"><svg class="i"><use href="#eye"/></svg></div><h3>Врач видит, как вы живёте</h3><p>Корм, лежанка, привычки — это важно для лечения. Рекомендации даём с учётом вашего дома, а не «вообще».</p></div>
+<div class="card"><div class="ico"><svg class="i"><use href="#users"/></svg></div><h3>Удобно всей семье</h3><p>Крупная собака, пожилой питомец, сразу несколько животных, маленькие дети — осмотрим всех, никуда не выезжая.</p></div>
+</div>
+</div>
+</section>
+
+<section id="services" class="alt">
+<div class="wrap">
+<h2>Что делаем на дому</h2>
+<p class="lead" style="margin-top:14px">Все основные ветеринарные услуги — врач привозит всё необходимое с собой.</p>
+<div class="grid">
+<div class="card"><div class="ico"><svg class="i"><use href="#steth"/></svg></div><h3>Осмотр и консультация</h3><p>Диагностика по симптомам, плановый осмотр, разбор питания и ухода.</p></div>
+<div class="card"><div class="ico"><svg class="i"><use href="#syringe"/></svg></div><h3>Вакцинация и чипирование</h3><p>Прививки по возрасту и графику, оформление документов.</p></div>
+<div class="card"><div class="ico"><svg class="i"><use href="#heart"/></svg></div><h3>Лечение и процедуры</h3><p>Уколы, капельницы, обработка ран, назначение и контроль схемы лечения.</p></div>
+<div class="card"><div class="ico"><svg class="i"><use href="#drop"/></svg></div><h3>Анализы</h3><p>Забор анализов дома, чтобы не возить питомца в лабораторию.</p></div>
+<div class="card"><div class="ico"><svg class="i"><use href="#shield"/></svg></div><h3>Профилактика</h3><p>Защита от паразитов и плановые осмотры — чтобы проблемы не накапливались.</p></div>
+<div class="card"><div class="ico"><svg class="i"><use href="#clock"/></svg></div><h3>Уход за пожилыми питомцами</h3><p>Наблюдение, поддерживающая терапия и помощь после операций — без лишних поездок.</p></div>
+</div>
+<p class="note">Не нашли нужную услугу? Позвоните — скажем честно, сможем ли помочь на дому.</p>
+</div>
+</section>
+
+<section id="how" style="background:var(--soft)">
+<div class="wrap">
+<h2>Как это работает</h2>
+<ol class="steps">
+<li><h3>Оставляете заявку</h3><p>Позвоните или заполните форму ниже — это занимает минуту.</p></li>
+<li><h3>Согласуем время</h3><p>Выбираем удобное для вас окно и уточняем, что беспокоит питомца.</p></li>
+<li><h3>Врач приезжает</h3><p>Осматривает питомца и проводит нужные процедуры у вас дома.</p></li>
+<li><h3>Получаете план</h3><p>Понятные рекомендации: что делать дальше и когда показаться снова.</p></li>
+</ol>
+</div>
+</section>
+
+<section id="faq" style="padding-bottom:40px">
+<div class="wrap">
+<h2>Частые вопросы</h2>
+<div class="faq">
+<details><summary>Каких животных вы принимаете?</summary><p>Собак и кошек — любых пород, размеров и возрастов: от котёнка до крупной собаки.</p></details>
+<details><summary>Сколько стоит выезд?</summary><p>Стоимость зависит от услуги и вашего района. Точную цену называем до приезда врача, чтобы никаких сюрпризов.</p></details>
+<details><summary>Нужно ли как-то готовиться?</summary><p>Достаточно спокойного места, где врач сможет осмотреть питомца. Ловить и фиксировать его заранее не нужно.</p></details>
+<details><summary>А если дома не получится помочь?</summary><p>Врач оценит состояние на месте и подскажет следующий шаг — например, куда обратиться за обследованием или стационаром.</p></details>
+<details><summary>Приедете ли вы в мой район?</summary><p>Уточните адрес при звонке или в заявке — сразу скажем, сможем ли приехать и когда.</p></details>
+</div>
+</div>
+</section>
+
+<section id="book">
+<div class="wrap">
+<div class="book">
+<div>
+<h2>Вызовите врача на дом</h2>
+<p class="lead" style="margin-top:14px">Оставьте заявку — перезвоним, уточним детали и согласуем удобное время визита.</p>
+<a class="phone" href="tel:+70000000000"><svg class="i" style="width:30px;height:30px"><use href="#phone"/></svg>+7 (000) 000-00-00</a>
+</div>
+<form id="f" novalidate>
+<label>Ваше имя<input id="n" name="name" autocomplete="name" required><span class="err" id="en"></span></label>
+<label>Телефон<input id="p" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><span class="err" id="ep"></span></label>
+<label>Кто заболел?<select name="pet"><option>Собака</option><option>Кошка</option></select></label>
+<label>Что беспокоит <span style="font-weight:400;color:var(--muted)">(необязательно)</span><textarea name="note"></textarea></label>
+<button class="btn btn-main" type="submit">Отправить заявку</button>
+<div id="ok" role="status" aria-live="polite"></div>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="y">2026</span> Сантон — выездная ветеринарная клиника</span><span>Собаки и кошки любых пород · Только на дому</span></div></footer>
+
+<script>
+(function(){
+var f=document.getElementById('f'),n=document.getElementById('n'),p=document.getElementById('p'),ok=document.getElementById('ok');
+document.getElementById('y').textContent=new Date().getFullYear();
+function bad(el,msgEl,msg){el.setAttribute('aria-invalid','true');msgEl.textContent=msg;}
+function good(el,msgEl){el.removeAttribute('aria-invalid');msgEl.textContent='';}
+f.addEventListener('submit',function(e){
+e.preventDefault();
+var valid=true;
+if(n.value.trim().length<2){bad(n,document.getElementById('en'),'Подскажите, как к вам обращаться');valid=false;}else good(n,document.getElementById('en'));
+if(p.value.replace(/\D/g,'').length<6){bad(p,document.getElementById('ep'),'Укажите телефон, чтобы мы могли перезвонить');valid=false;}else good(p,document.getElementById('ep'));
+if(!valid){(n.getAttribute('aria-invalid')?n:p).focus();return;}
+ok.style.display='block';
+ok.textContent='Спасибо, '+n.value.trim()+'! Заявка принята — скоро свяжемся с вами.';
+f.reset();
+});
+})();
+</script>
+</body>
+</html>
