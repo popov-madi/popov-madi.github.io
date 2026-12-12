@@ -1,0 +1,59 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Переезд</title>
+<meta name="claude:search" content="Демо визуальной новеллы «Переезд»: пролог о герое, который прощается со съёмной квартирой. Реплики, выборы, аниме-графика, шум дождя.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--ink:#e8e6ee;--box:rgba(22,24,38,.86);--line:#8d8aa8;--warm:#e2b077;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{margin:0;height:100%;overflow:hidden;background:#0c0d14;color:var(--ink);font:clamp(15px,2.2vmin,22px)/1.55 Georgia,serif}
+#stage{position:relative;height:100%;max-width:177.8vh;margin:auto;overflow:hidden;cursor:pointer;user-select:none}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ch{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:92%;max-width:100%;object-fit:contain;object-position:bottom}
+#box{position:absolute;left:3%;right:3%;bottom:3%;min-height:22%;max-height:45%;overflow:auto;background:var(--box);border:1px solid var(--line);border-radius:6px;padding:.8em 1.3em;box-sizing:border-box}
+#who{color:var(--warm);font-weight:bold}#txt{margin:.2em 0}.th{font-style:italic;color:#c9c7d8}
+.mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7em;padding:1em;background:rgba(8,9,16,.55)}
+button{font:inherit;color:var(--ink);background:var(--box);border:1px solid var(--line);border-radius:6px;padding:.6em 1.4em;cursor:pointer;min-width:min(22em,90%)}
+button:hover,button:focus-visible{border-color:var(--warm)}
+h1{font-weight:normal;font-size:3em;margin:0}
+#snd{position:absolute;top:.6em;right:.6em;min-width:0;z-index:3;font-size:.8em}
+[hidden]{display:none!important}
+</style></head><body><div id="stage"><img id="bg" alt=""><img id="ch" alt="" hidden><div id="box" hidden><div id="who"></div><p id="txt" aria-live="polite"></p></div><div class="mid" id="mid"></div><button id="snd">Звук: выкл</button></div>
+<script>
+const I={"BG01": "img/BG01.webp", "BG02": "img/BG02.webp", "BG03": "img/BG03.webp", "BG04": "img/BG04.webp", "BG05": "img/BG05.webp", "BG06": "img/BG06.webp", "BG07": "img/BG07.webp", "BG08": "img/BG08.webp", "BG08b": "img/BG08b.webp", "BG09": "img/BG09.webp", "BG10": "img/BG10.webp", "BG11": "img/BG11.webp", "eva": "img/eva.webp", "kostya": "img/kostya.webp", "artem": "img/artem.webp", "smirk": "img/smirk.webp", "sad": "img/sad.webp"};
+/* строка: ">фон", "@спрайт", "Имя|реплика", "текст" = мысли; [[вариант, [строки]]] = выбор */
+const S=[">BG01","Три года. Я прожил здесь три года, а всё уместилось в семь коробок.","Восемь, если считать ту, которую я так и не решился открыть.",
+">BG02","По утрам солнце било прямо в кухню. Я ворчал и всё равно не вешал шторы.","Хорошая работа. Кофе из пекарни за углом. Машина под окном. Ева, которая оставляла на зеркале дурацкие записки.","Я даже присмотрел кольцо. Казалось, дальше будет только лучше.",
+">BG03","А потом, полгода назад, всё начало сыпаться. Не сразу. По кусочку.",
+">BG04","Сначала новые жильцы. Музыка до четырёх утра, жалобы на меня же, участковый у двери.",
+">BG05","@eva","ГГ|Подожди. Сядь. Я хотел сегодня кое-что сказать.","Ева|Я тоже. Я ухожу. Уже месяц как… есть другой человек.",
+[["«Кто он?»",["Ева|Тот, кто спрашивает, как у меня дела, а не кто он."]],["«Я собирался сделать тебе предложение».",["Ева|Полгода назад я бы заплакала от счастья. Прости."]],["Промолчать",["Ева|Вот об этом я и говорю."]]],
+"@",">BG06","Макс (голосовое)|Брат, займи, это последний раз. Коэффициент верный, в пятницу всё верну.","В пятницу он был уже в другой стране. С моими деньгами и ворохом долгов.",
+">BG07","@kostya","ГГ|Кость, ты когда спал в последний раз?","Костя|Не начинай. Ты мне кто, мама?","Больше он не отвечал.",
+"@",">BG08","Сначала машина барахлила. Потом её угнали.",">BG08b","Её даже нашли. Вернее, то, что от неё осталось.",
+">BG09","@artem","Артём|О, вы за вещами? Я вашу кружку отставил, не переживайте.","Я сам учил его всему. Целый месяц. Помощник.",
+[["«Поздравляю».",["Артём|Спасибо! Без вас бы не справился."]],["«Ты знал с самого начала?»",["Артём|А вы разве нет?"]]],
+"@",">BG01","Хозяин (по телефону)|Ключи до шести оставишь. Денис уже едет. Хороший парень, мы с ним сдружились.","ГГ|Я платил вовремя три года.","Хозяин|И молодец. До шести.",
+">BG10","Коробка в руках, ключи в кармане. Только бы никого не встретить.",
+"@smirk","Соседка|Уезжаешь? А я всё ждала, когда ты зайдёшь за солью. Три года ждала.",
+[["Пошутить",["ГГ|Соль уже упакована.","Соседка|Жаль. Во всех смыслах."]],["Сказать правду",["ГГ|Меня выставили.","@sad","Соседка|Ох… Ну, держись там."]],["Пройти молча",["@sad","Соседка|И тебе всего хорошего."]]],
+"@",">BG11","Вот и всё. Хуже уже не будет.","Наверное."];
+const $=id=>document.getElementById(id),bg=$("bg"),ch=$("ch"),box=$("box"),who=$("who"),txt=$("txt"),mid=$("mid");
+let q=[],t=0,full="",on=false;
+function btn(l,f){const b=document.createElement("button");b.textContent=l;b.onclick=e=>{e.stopPropagation();mid.hidden=true;f()};mid.append(b)}
+function next(){
+ if(t){clearInterval(t);t=0;txt.textContent=full;return}
+ while(q.length){const l=q.shift();
+  if(Array.isArray(l)){mid.innerHTML="";mid.hidden=false;l.forEach(([n,r])=>btn(n,()=>{q.unshift(...r);next()}));mid.firstChild.focus();return}
+  if(l[0]==">"){bg.src=I[l.slice(1)];continue}
+  if(l[0]=="@"){ch.hidden=l=="@";if(l!="@")ch.src=I[l.slice(1)];continue}
+  const p=l.split("|");who.textContent=p[1]?p[0]:"";txt.className=p[1]?"":"th";full=p[1]||p[0];box.hidden=false;txt.textContent="";let i=0;
+  t=setInterval(()=>{txt.textContent=full.slice(0,++i);if(i>=full.length){clearInterval(t);t=0}},22);return}
+ end()}
+function screen(h,p,l){box.hidden=ch.hidden=true;mid.hidden=false;mid.innerHTML="<h1>"+h+"</h1><p>"+p+"</p>";btn(l,()=>{q=S.slice();next()});on=true}
+function end(){screen("Конец пролога","Продолжение следует.","Начать заново")}
+$("stage").onclick=()=>{if(mid.hidden)next()};
+addEventListener("keydown",e=>{if((e.key==" "||e.key=="Enter")&&mid.hidden&&e.target.tagName!="BUTTON"){e.preventDefault();next()}});
+let ac;$("snd").onclick=e=>{e.stopPropagation();
+ if(!ac){ac=new AudioContext();const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;s.loop=true;f.frequency.value=1400;g.gain.value=.07;s.connect(f).connect(g).connect(ac.destination);s.start();e.target.textContent="Звук: вкл"}
+ else{const off=ac.state=="running";off?ac.suspend():ac.resume();e.target.textContent="Звук: "+(off?"выкл":"вкл")}};
+bg.src=I.BG01;screen("Переезд","Пролог. Нажимайте на экран, чтобы читать дальше.","Начать");
+</script></body></html>
